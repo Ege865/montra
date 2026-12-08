@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montra — Web Tasarım Ajansı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2b8bf2; --blue-h:#1f78dc; --ink:#14161c; --muted:#7b7f8a; --line:#e6e7ea; --paper:#fff; --backdrop:#bdbdbd;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --gut:clamp(18px,3.4vw,52px);
+  --cell:224.5px;
+  --sky-sm:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=640&q=70");
+  --avatars:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094139_ba6408ec-3977-49ad-bba9-e0e20f5f557a.png&w=200&q=85");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--backdrop)}
+body{background:var(--backdrop);font:400 16px/1.5 var(--sans);letter-spacing:-.01em;color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+button{font:inherit;letter-spacing:inherit;color:inherit}
+.serif{font-family:var(--serif);font-weight:340;font-optical-sizing:auto}
+
+.page{max-width:1480px;margin:0 auto;background:var(--paper);padding:6px;overflow:hidden;overflow:clip}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:clamp(440px,46.6vw,calc(100vh - 12px));height:clamp(440px,46.6vw,calc(100svh - 12px));background:#8fbdf0 var(--sky-sm) center/cover no-repeat;overflow:hidden;isolation:isolate}
+.stage{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;opacity:0;transition:opacity .6s var(--ease)}
+.stage.ready{opacity:1}
+.nav{position:absolute;top:16px;left:14px;right:14px;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.brand{width:min(344px,56vw);height:52px;background:#fff;display:flex;align-items:center;padding:3px 3px 3px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:500;letter-spacing:-.03em;text-decoration:none;line-height:1}
+.logo svg{flex:none}
+.menu{margin-left:auto;flex:none;width:46px;height:46px;background:var(--blue);border:0;cursor:pointer;position:relative;transition:background .35s var(--ease)}
+.menu:hover{background:var(--blue-h)}
+.menu i{position:absolute;left:50%;top:50%;width:18px;height:1.5px;margin:-.75px 0 0 -9px;background:#fff;transition:transform .45s var(--ease)}
+.menu i:first-child{transform:translateY(-3.5px)}
+.menu i:last-child{transform:translateY(3.5px)}
+.menu:hover i:first-child{transform:translateY(-6px)}
+.menu:hover i:last-child{transform:translateY(6px)}
+.actions{display:flex;align-items:center;gap:30px}
+.signin{color:#fff;text-decoration:none;font-size:16px;font-weight:500;text-shadow:0 1px 14px rgba(20,40,80,.25);transition:opacity .3s var(--ease)}
+.signin:hover{opacity:.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;font:500 16px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;border:0;border-radius:0;cursor:pointer;white-space:nowrap;transition:background .35s var(--ease),color .35s var(--ease)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-h)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--blue);color:#fff}
+.hint{position:absolute;left:50%;bottom:20px;z-index:2;transform:translateX(-50%);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 1px 10px rgba(20,40,80,.35);transition:opacity .9s var(--ease)}
+.hint.gone{opacity:0}
+
+/* ---------- Intro ---------- */
+.intro{padding:clamp(56px,6.4vw,96px) var(--gut) 0;text-align:center}
+.trust{display:flex;align-items:center;justify-content:center;gap:14px}
+.rule{flex:1 1 0;max-width:260px;height:1px;background:linear-gradient(90deg,rgba(230,231,234,0),var(--line))}
+.rule.r{background:linear-gradient(90deg,var(--line),rgba(230,231,234,0))}
+.avs{display:flex;padding:2px}
+.av{width:22px;height:22px;border-radius:50%;background:#ddd var(--avatars) 0 0/200% 200% no-repeat;box-shadow:0 0 0 2px #fff;margin-left:-6px;opacity:0;transform:scale(.4)}
+.av:first-child{margin-left:0}
+.av:nth-child(2){background-position:100% 0}
+.av:nth-child(3){background-position:0 100%}
+.av:nth-child(4){background-position:100% 100%}
+.in .av{animation:pop .7s var(--ease) forwards}
+.in .av:nth-child(2){animation-delay:.08s}
+.in .av:nth-child(3){animation-delay:.16s}
+.in .av:nth-child(4){animation-delay:.24s}
+@keyframes pop{to{opacity:1;transform:none}}
+.vdiv{width:1px;height:16px;background:var(--line);flex:none}
+.trust p{font-size:17px;color:var(--muted);white-space:nowrap}
+.hl{font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spacing:-.045em;margin-top:26px}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block;transform:translateY(110%);transition:transform 1s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln+.ln>span{transition-delay:90ms}
+
+/* ---------- Logo strip ---------- */
+.logos{margin:clamp(48px,5.6vw,84px) -6px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+@keyframes marquee{to{transform:translate3d(calc(var(--cell) * -7),0,0)}}
+.cell{flex:0 0 var(--cell);width:var(--cell);height:67px;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:#9b9ea7;line-height:1;transition:color .35s var(--ease),background-color .35s var(--ease)}
+.cell:hover{color:var(--ink);background:#f6f6f7}
+.cell svg{flex:none;display:block}
+.w-orbita{font-size:20px;font-weight:400;letter-spacing:-.035em}
+.w-quill{font-size:19px;font-weight:600;letter-spacing:-.035em}
+.w-bascule{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.w-tessera{font-family:var(--serif);font-size:25px;font-weight:400;letter-spacing:-.03em;font-style:italic}
+.w-mono{font-size:16px;font-weight:600;letter-spacing:.07em}
+.w-inter{font-size:11px;font-weight:600;letter-spacing:.32em}
+.w-clove{font-size:21px;font-weight:500;letter-spacing:-.045em}
+
+/* ---------- Features ---------- */
+.features{padding:clamp(70px,10.4vw,150px) var(--gut) clamp(64px,7.6vw,112px);display:grid;grid-template-columns:minmax(0,1fr) 43.5%;gap:clamp(32px,5.4vw,88px)}
+.fcol{display:flex;flex-direction:column;min-width:0}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:580px;height:52px;padding:6px;background:var(--blue)}
+.slab,.prog{position:absolute;left:6px;width:calc((100% - 12px) / 4);transition:transform .55s var(--ease)}
+.slab{top:6px;bottom:6px;background:#fff}
+.prog{bottom:2px;height:2px;padding:0 8px;transition:transform .55s var(--ease),opacity .4s var(--ease)}
+.prog i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.prog.off{opacity:0}
+.tab{position:relative;z-index:1;background:none;border:0;border-radius:0;color:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:color .45s var(--ease);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.tab.on{color:var(--ink)}
+.tab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.fh{font-size:clamp(34px,3.75vw,54px);line-height:1.02;letter-spacing:-.04em;max-width:8.7em;min-height:2.04em;margin-top:clamp(36px,4.2vw,64px)}
+.fp{font-size:17.5px;line-height:1.5;color:var(--muted);max-width:27.5em;min-height:3em;margin-top:22px}
+.sw{transition:filter .38s var(--ease),transform .38s var(--ease),opacity .38s var(--ease)}
+.sw.out{filter:blur(6px);transform:translateY(14px);opacity:0}
+.items{margin-top:auto;padding-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;max-width:580px}
+.item svg{display:block;width:22px;height:22px;color:var(--blue)}
+.item b{display:block;font-size:16.5px;font-weight:500;margin-top:14px;letter-spacing:-.015em}
+.item span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+
+.visual{position:relative;min-height:clamp(340px,37.5vw,540px);perspective:900px}
+.photo{position:absolute;inset:0;overflow:hidden;background:#cfdcea}
+.photo img{position:absolute;left:-12px;top:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;display:block;will-change:transform}
+.glass{position:absolute;top:clamp(14px,1.8vw,26px);right:clamp(14px,1.8vw,26px);width:54%;max-width:340px;padding:8px;border-radius:10px;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 22px 44px -20px rgba(20,22,28,.4),0 2px 10px rgba(20,22,28,.08);will-change:transform}
+.panel{background:#fff;border-radius:6px;padding:14px 12px 10px}
+.chart{position:relative;height:clamp(104px,10.2vw,148px);display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end}
+.bar{position:relative;height:0;background:#e9ebef;border-radius:6px;transition:height .9s var(--ease),background-color .5s var(--ease)}
+.bar.hi{background:var(--blue)}
+.bar .dot,.bar .dash{position:absolute;left:50%;background:#fff;opacity:0;transition:opacity .4s var(--ease)}
+.bar .dot{top:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%}
+.bar .dash{top:18px;width:9px;height:2px;margin-left:-4.5px;border-radius:2px}
+.bar.hi .dot,.bar.hi .dash{opacity:1}
+.guide{position:absolute;left:0;right:0;bottom:0;height:0;border-top:1.5px dashed #fff;z-index:2;transition:bottom .9s var(--ease)}
+.tag{position:absolute;left:0;top:0;transform:translateY(-50%);background:var(--blue);color:#fff;font-size:10.5px;font-weight:500;line-height:1;padding:4px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 2px #fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;font-size:10.5px;line-height:1.2;color:var(--muted);text-align:center}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Shared section heads ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:6px;height:6px;background:var(--blue)}
+
+/* ---------- Hakkımızda ---------- */
+.about{padding:clamp(70px,10.4vw,150px) var(--gut) 0;display:grid;grid-template-columns:minmax(0,1fr) 43.5%;gap:clamp(32px,5.4vw,88px);align-items:end}
+.about-text{min-width:0}
+.ah{font-size:clamp(34px,3.75vw,54px);line-height:1.02;letter-spacing:-.04em;margin-top:22px}
+.about-text>p{font-size:17.5px;color:var(--muted);max-width:29em;margin-top:22px}
+.team{display:flex;align-items:center;gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);max-width:580px}
+.team .av{width:40px;height:40px;margin-left:-10px}
+.team .av:first-child{margin-left:0}
+.team p{font-size:14.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stat{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:clamp(140px,12vw,184px);padding:clamp(20px,2vw,28px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:opacity .9s var(--ease),transform .9s var(--ease),background-color .35s var(--ease);transition-delay:var(--d,0ms),var(--d,0ms),0s}
+.stat:hover{background:#f6f6f7}
+.stat svg{display:block;width:22px;height:22px;color:var(--blue)}
+.stat b{display:block;font-family:var(--serif);font-weight:340;font-size:clamp(24px,2.1vw,30px);line-height:1.05;letter-spacing:-.035em}
+.stat span{display:block;font-size:14.5px;color:var(--muted);margin-top:8px}
+
+/* ---------- Paketler ---------- */
+.pricing{padding:clamp(40px,5vw,80px) var(--gut) clamp(64px,7.6vw,112px)}
+.p-head{text-align:center}
+.p-head h2{font-size:clamp(40px,4.7vw,68px);line-height:.92;letter-spacing:-.045em;margin-top:20px}
+.p-head p{font-size:17.5px;color:var(--muted);max-width:30em;margin:22px auto 0}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(22px,2.2vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;transition:opacity .9s var(--ease),transform .9s var(--ease),background-color .35s var(--ease);transition-delay:var(--d,0ms),var(--d,0ms),0s}
+.plan:hover{background:#fafafb}
+.plan.pop{background:#f5f9fe}
+.plan.pop::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--blue)}
+.plan-name{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16.5px;font-weight:500;letter-spacing:-.015em;min-height:22px}
+.pill{background:var(--blue);color:#fff;font-size:10.5px;font-weight:500;line-height:1;padding:5px 9px;border-radius:99px;white-space:nowrap;letter-spacing:0}
+.plan-desc{font-size:14.5px;color:var(--muted);margin-top:8px;min-height:3em}
+.price{margin-top:26px}
+.price b{font-family:var(--serif);font-weight:340;font-size:clamp(40px,3.6vw,54px);line-height:1;letter-spacing:-.045em}
+.price-note{font-size:13px;color:var(--muted);margin-top:8px}
+.plan .btn{margin-top:24px;width:100%;height:48px;padding:0 20px}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-line:hover{background:var(--blue);color:#fff;box-shadow:none}
+.plan ul{list-style:none;display:grid;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.plan li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.4}
+.plan li::before{content:"";position:absolute;left:2px;top:5px;width:9px;height:5px;border-left:1.6px solid var(--blue);border-bottom:1.6px solid var(--blue);transform:rotate(-45deg)}
+.plan li.inc{color:var(--muted)}
+.p-foot{text-align:center;font-size:13.5px;color:var(--muted);margin-top:24px}
+.p-foot a{color:var(--blue);text-decoration:none}
+.p-foot a:hover{text-decoration:underline}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:859px){.about{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Night band ---------- */
+.night{position:relative;height:clamp(300px,31vw,460px);overflow:hidden;isolation:isolate;background:#0d1426 var(--sky-sm) center/cover no-repeat}
+.night-ui{position:absolute;inset:0;z-index:2;padding:clamp(22px,3.2vw,46px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;pointer-events:none}
+.night h2{font-size:clamp(36px,4.4vw,64px);line-height:.98;letter-spacing:-.045em;text-shadow:0 2px 30px rgba(20,40,80,.22)}
+.night-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.night-foot p{max-width:23em;font-size:16px;text-shadow:0 1px 16px rgba(20,40,80,.3)}
+.night-foot .btn{pointer-events:auto}
+footer{display:flex;justify-content:space-between;gap:16px;padding:20px 14px 14px;font-size:13.5px;color:var(--muted)}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:859px){
+  :root{--cell:170px}
+  .signin{display:none}
+  .brand{height:46px}
+  .menu{width:40px;height:40px}
+  .nav .btn{height:46px;padding:0 22px}
+  .features{grid-template-columns:minmax(0,1fr)}
+  .visual{order:-1}
+  .items{padding-top:44px}
+}
+@media (max-width:479px){
+  .items{grid-template-columns:1fr}
+  .glass{width:66%}
+  .tab{font-size:12.5px;padding:0 2px;letter-spacing:-.02em}
+  .nav .btn{padding:0 16px;font-size:15px}
+  .night-foot{flex-direction:column;align-items:flex-start}
+  .trust p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .track{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .ln>span{transform:none;transition:none}
+  .av{opacity:1;transform:none;animation:none!important}
+  .sw,.bar,.guide,.slab,.prog,.stage{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="hero">
+    <canvas class="stage" id="heroCanvas" aria-hidden="true"></canvas>
+    <nav class="nav" aria-label="Ana menü">
+      <div class="brand">
+        <a class="logo" href="#" aria-label="Montra ana sayfa">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V2a16 16 0 0 1 16 16Z" fill="#14161c"/><path d="M2 18V9.5A8.5 8.5 0 0 1 10.5 18Z" fill="#2b8bf2"/></svg>
+          Montra
+        </a>
+        <button class="menu" type="button" aria-label="Menüyü aç"><i></i><i></i></button>
+      </div>
+      <div class="actions">
+        <a class="signin" href="#paketler">Paketler</a>
+        <a class="btn btn-blue" href="#iletisim">Teklif Al</a>
+      </div>
+    </nav>
+    <div class="hint" id="hint">Gökyüzünü yırtmak için imleci gezdir</div>
+  </header>
+
+  <!-- ================= INTRO ================= -->
+  <section class="intro" id="intro">
+    <div class="trust">
+      <span class="rule"></span>
+      <p>Tasarımdan yayına tek ekip</p>
+      <span class="rule r"></span>
+    </div>
+    <h1 class="hl serif"><span class="ln"><span>Akılda Kalan</span></span><span class="ln"><span>Web Siteleri</span></span></h1>
+  </section>
+
+  <div class="logos" aria-label="Kullandığımız teknolojiler">
+    <div class="track" id="track">
+      <div class="cell"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6 2.5 10l4 4M13.5 6l4 4-4 4M11.5 4.5l-3 11"/></svg><span class="w-mono">HTML</span></div>
+      <div class="cell"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5c-2 0-2.5 1-2.5 2.5v2c0 1.2-.7 2-2 2 1.3 0 2 .8 2 2v2c0 1.5.5 2.5 2.5 2.5M13 3.5c2 0 2.5 1 2.5 2.5v2c0 1.2.7 2 2 2-1.3 0-2 .8-2 2v2c0 1.5-.5 2.5-2.5 2.5"/></svg><span class="w-mono">CSS</span></div>
+      <div class="cell"><span class="w-quill">JavaScript</span></div>
+      <div class="cell"><span class="w-bascule">TypeScript</span></div>
+      <div class="cell"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12"/><path d="M5.5 8l2.5 2-2.5 2M10 12h4"/></svg><span class="w-mono">PHP</span></div>
+      <div class="cell"><span class="w-tessera">React</span></div>
+      <div class="cell"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 17.5 16h-15z"/><path d="M10 3v13M2.5 16 10 10.5 17.5 16"/></svg><span class="w-inter">WEBGL</span></div>
+    </div>
+  </div>
+
+  <!-- ================= HAKKIMIZDA ================= -->
+  <section class="about" id="hakkimizda">
+    <div class="about-text">
+      <span class="eyebrow rv">Hakkımızda</span>
+      <h2 class="ah serif lines"><span class="ln"><span>Küçük bir stüdyo,</span></span><span class="ln"><span>büyük bir titizlik</span></span></h2>
+      <p class="rv" style="--d:70ms">Montra, markaların internetteki ilk izlenimini tasarlayan bağımsız bir web tasarım ajansı. Strateji, tasarım ve yazılımı tek çatı altında topluyor, her projeyi baştan sona aynı ekiple yürütüyoruz.</p>
+      <p class="rv" style="--d:140ms">Şablonla değil fikirle başlıyoruz. Önce işinizi ve müşterilerinizi dinliyor, sonra göze hoş gelen, hızlı açılan ve gerçekten iş getiren siteler kuruyoruz.</p>
+      <div class="team rv" style="--d:210ms">
+        <div class="avs" aria-hidden="true"><span class="av"></span><span class="av"></span><span class="av"></span><span class="av"></span></div>
+        <p>Tasarımcı, geliştirici ve stratejistlerden oluşan çekirdek ekip</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv" style="--d:80ms"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14v10H4z"/><path d="M8 7.5V5h6v2.5"/><path d="M4 12h14"/></svg><div><b>Profesyonel hizmet</b><span>Her proje planlı bir süreçle, tasarımdan yayına aynı ekip tarafından yürütülür.</span></div></div>
+      <div class="stat rv" style="--d:150ms"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a7 7 0 0 1 14 0"/><path d="M4 12v3h2.5v-4H4M18 12v3h-2.5v-4H18"/><path d="M15.5 15c0 2-1.5 3-4.5 3"/></svg><div><b>Müşteri hizmetleri</b><span>Sorularınıza tek bir muhatap üzerinden, hızlı ve net yanıt veriyoruz.</span></div></div>
+      <div class="stat rv" style="--d:220ms"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5V4h7.5l7 7-7.5 7.5z"/><circle cx="8" cy="8" r="1.2"/></svg><div><b>Şeffaf fiyatlandırma</b><span>Paket içerikleri ve ücretler işe başlamadan netleşir.</span></div></div>
+      <div class="stat rv" style="--d:290ms"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l6.5 2.5v5c0 4-2.8 6.5-6.5 7.5-3.7-1-6.5-3.5-6.5-7.5V6z"/><path d="M8 11l2.2 2.2L14.5 9"/></svg><div><b>Yayın sonrası destek</b><span>Siteniz yayına girdikten sonra da güncelleme ve sorularınızda yanınızdayız.</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features" aria-label="Hizmetler">
+    <div class="fcol">
+      <div class="tabs rv" id="tabs" role="tablist" aria-label="Hizmetlerimiz" style="--d:0ms">
+        <span class="slab" id="slab"></span>
+        <span class="prog" id="prog"><i></i></span>
+        <button class="tab on" role="tab" aria-selected="true">Tasarım</button>
+        <button class="tab" role="tab" aria-selected="false">Geliştirme</button>
+        <button class="tab" role="tab" aria-selected="false">SEO</button>
+        <button class="tab" role="tab" aria-selected="false">Bakım</button>
+      </div>
+      <div class="rv" style="--d:70ms"><h2 class="fh serif sw" id="fh">Markanıza özel arayüz tasarımı</h2></div>
+      <div class="rv" style="--d:140ms"><p class="fp sw" id="fp">Hazır şablon kullanmıyoruz. Her projeyi markanızın karakterine göre sıfırdan tasarlıyor, her ekranda tutarlı bir deneyim kuruyoruz.</p></div>
+      <div class="items">
+        <div class="item rv" style="--d:200ms">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5l5-5 3.5 3 7.5-8"/><path d="M14 6.5h5v5"/></svg>
+          <b class="sw">Arayüz</b><span class="sw">Sade ve anlaşılır ekranlar</span>
+        </div>
+        <div class="item rv" style="--d:270ms">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h15v10.5h-9l-4.5 3.5v-3.5h-1.5z"/><path d="M7.5 9.5h7M7.5 12h4"/></svg>
+          <b class="sw">Tipografi</b><span class="sw">Markaya uygun yazı dili</span>
+        </div>
+        <div class="item rv" style="--d:340ms">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5a8 8 0 1 1 16 0"/><path d="M11 15.5l4.2-5"/><circle cx="11" cy="15.5" r="1"/></svg>
+          <b class="sw">Animasyon</b><span class="sw">Akılda kalan etkileşimler</span>
+        </div>
+        <div class="item rv" style="--d:410ms">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M7.5 12.8c1.9 2.3 5.1 2.3 7 0"/><path d="M8.2 8.8h.01M13.8 8.8h.01" stroke-width="2.2"/></svg>
+          <b class="sw">Mobil</b><span class="sw">Her ekranda kusursuz</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual rv" id="visual" style="--d:120ms">
+      <div class="photo"><img id="photo" crossorigin="anonymous" alt="Bulutlu gökyüzü önünde kumtaşı klasik heykeller" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094339_21b17037-cb1b-43e1-9e92-030a5e55fb67.png&w=1400&q=88"></div>
+      <div class="glass" id="glass">
+        <div class="panel">
+          <div class="chart" id="chart">
+            <div class="guide" id="guide"><span class="tag" id="tag">Etkileşim</span></div>
+          </div>
+          <div class="days"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAKETLER ================= -->
+  <section class="pricing" id="paketler">
+    <div class="p-head">
+      <span class="eyebrow rv">Paketler</span>
+      <h2 class="serif lines"><span class="ln"><span>Her bütçeye uygun</span></span><span class="ln"><span>bir başlangıç</span></span></h2>
+      <p class="rv" style="--d:70ms">Tüm paketlerde mobil uyumlu tasarım, SSL sertifikası ve yayına alma desteği standart olarak gelir.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv" style="--d:0ms">
+        <div class="plan-name">Başlangıç</div>
+        <p class="plan-desc">İnternette hızlıca yer almak isteyen yeni işletmeler için.</p>
+        <div class="price"><b>₺5.000</b></div>
+        <p class="price-note">+ KDV · tek seferlik</p>
+        <a class="btn btn-line" href="#iletisim">Paketi Seç</a>
+        <ul>
+          <li>Tek sayfalık tanıtım sitesi</li>
+          <li>Mobil uyumlu tasarım</li>
+          <li>İletişim formu ve WhatsApp butonu</li>
+          <li>Temel SEO ayarları</li>
+          <li>1 revizyon hakkı</li>
+          <li>7 iş gününde teslim</li>
+        </ul>
+      </article>
+      <article class="plan rv" style="--d:70ms">
+        <div class="plan-name">Standart</div>
+        <p class="plan-desc">Kurumsal kimliğini yansıtmak isteyen küçük işletmeler için.</p>
+        <div class="price"><b>₺8.000</b></div>
+        <p class="price-note">+ KDV · tek seferlik</p>
+        <a class="btn btn-line" href="#iletisim">Paketi Seç</a>
+        <ul>
+          <li class="inc">Başlangıç'taki her şey</li>
+          <li>5 sayfaya kadar site</li>
+          <li>Markaya özel tasarım</li>
+          <li>Google Haritalar entegrasyonu</li>
+          <li>Analytics ve Search Console kurulumu</li>
+          <li>2 revizyon hakkı</li>
+          <li>1 ay ücretsiz destek</li>
+        </ul>
+      </article>
+      <article class="plan pop rv" style="--d:140ms">
+        <div class="plan-name">Profesyonel <span class="pill">En çok tercih edilen</span></div>
+        <p class="plan-desc">Büyümek ve düzenli içerik üretmek isteyen markalar için.</p>
+        <div class="price"><b>₺15.000</b></div>
+        <p class="price-note">+ KDV · tek seferlik</p>
+        <a class="btn btn-blue" href="#iletisim">Paketi Seç</a>
+        <ul>
+          <li class="inc">Standart'taki her şey</li>
+          <li>10 sayfaya kadar site</li>
+          <li>Özgün UI/UX tasarım ve animasyonlar</li>
+          <li>Yönetim paneli ve blog</li>
+          <li>Gelişmiş SEO ve hız optimizasyonu</li>
+          <li>3 revizyon hakkı</li>
+          <li>3 ay ücretsiz destek</li>
+        </ul>
+      </article>
+      <article class="plan rv" style="--d:210ms">
+        <div class="plan-name">Kurumsal</div>
+        <p class="plan-desc">Rakiplerinden ayrışmak isteyen iddialı markalar için.</p>
+        <div class="price"><b>₺22.000</b></div>
+        <p class="price-note">+ KDV · tek seferlik</p>
+        <a class="btn btn-line" href="#iletisim">Paketi Seç</a>
+        <ul>
+          <li class="inc">Profesyonel'deki her şey</li>
+          <li>Sınırsız sayfa</li>
+          <li>WebGL ve özel etkileşimli animasyonlar</li>
+          <li>E-ticaret veya çok dilli yapı</li>
+          <li>Ödeme ve CRM entegrasyonları</li>
+          <li>5 revizyon hakkı</li>
+          <li>6 ay öncelikli destek</li>
+        </ul>
+      </article>
+    </div>
+    <p class="p-foot rv">Alan adı ve barındırma ücretleri ayrıca hesaplanır. İhtiyacınıza özel bir teklif mi istiyorsunuz? <a href="#iletisim">Bize yazın</a>.</p>
+  </section>
+
+  <!-- ================= NIGHT BAND ================= -->
+  <section class="night" id="iletisim">
+    <canvas class="stage" id="nightCanvas" aria-hidden="true"></canvas>
+    <div class="night-ui">
+      <h2 class="serif lines" id="nightHl"><span class="ln"><span>Fikrinizi Siteye</span></span><span class="ln"><span>Dönüştürelim</span></span></h2>
+      <div class="night-foot">
+        <p>Tasarımdan yayına tek ekip. İhtiyacınızı anlatın, size özel teklifimizi hazırlayalım.</p>
+        <a class="btn btn-white" href="mailto:merhaba@montra.com.tr">Teklif Al</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Montra</span>
+    <nav aria-label="Yasal"><a href="#">Gizlilik</a> · <a href="#">KVKK</a> · <a href="mailto:merhaba@montra.com.tr">İletişim</a></nav>
+  </footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+const IMG = {
+  sky:   "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093712_934889a1-5507-486a-85e0-31c87bb725b2.png&w=2400&q=88",
+  paint: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_093759_e422d95f-ccf0-42a4-ad64-da55c989689a.png&w=2400&q=88",
+  hand:  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094238_0cb8b41c-6868-49d6-b48c-0012d95b2932.png&w=900&q=90",
+  night: "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_094037_b5fcf34f-3245-4e3e-9e1d-9d2a2d441bf9.png&w=2400&q=88"
+};
+
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const now = () => performance.now() / 1000;
+const T0 = now();
+
+/* ---------- image loading (anonymous CORS) ---------- */
+const imgCache = {};
+function loadImg(src) {
+  return imgCache[src] || (imgCache[src] = new Promise((res, rej) => {
+    const i = new Image();
+    i.crossOrigin = "anonymous";
+    i.decoding = "async";
+    i.onload = () => res(i);
+    i.onerror = rej;
+    i.src = src;
+  }));
+}
+
+/* ---------- shaders ---------- */
+const VS = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const MAXT = 19; // 18 cursor tears + the live cursor
+const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;
+uniform float uTime, uOpen, uMode, uSplit, uHandA, uSkyA, uUnderA;
+uniform vec2 uPtr, uHoleC;
+uniform vec3 uT[${MAXT}];
+uniform sampler2D uSky, uUnder, uHand;
+
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y);
+}
+float fbm(vec2 p){
+  float s = 0., a = .5;
+  for (int i = 0; i < 4; i++){ s += a * noise(p); p = p * 2.03 + 17.1; a *= .5; }
+  return s;
+}
+float smax(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return max(a, b) + h * h * k * .25; }
+vec2 cover(vec2 uv, float ca, float ia, float z){
+  vec2 s = ca > ia ? vec2(1., ia / ca) : vec2(ca / ia, 1.);
+  return (uv - .5) * s / z + .5;
+}
+float handMask(vec2 q){
+  float inb = step(0., q.x) * step(q.x, 1.) * step(0., q.y) * step(q.y, 1.);
+  float a = texture2D(uHand, clamp(q, 0., 1.)).a;
+  // wrist corner (top-right) melts away over the inner half of the image
+  return a * inb * smoothstep(.2, .72, length(q - vec2(1.)));
+}
+
+void main(){
+  vec2 fc = gl_FragCoord.xy;
+  vec2 uv = fc / uRes;
+  float ca = uRes.x / uRes.y;
+  vec2 p = (fc - .5 * uRes) / uRes.y;     // aspect-corrected, height = 1 unit
+  float px = 1. / uRes.y;
+  float t = uTime;
+
+  /* ----- hole field (positive = torn away) ----- */
+  float f;
+  if (uMode < .5) {
+    float o = uOpen, co = clamp(o, 0., 1.);
+    vec2 d = p - uHoleC;
+    float R = .235 * o - .1 * (1. - co);
+    float nb = (fbm(p * 2.2 + vec2(3.1, 7.7)) - .47) * .17 * co;
+    f = R - length(vec2(d.x / .86, d.y)) + nb;
+  } else {
+    float line = uSplit - .11 * p.y + (fbm(vec2(p.y * 1.5, 4.2)) - .47) * .36;
+    f = p.x - line;
+  }
+  for (int i = 0; i < ${MAXT}; i++){
+    vec3 c = uT[i];
+    f = smax(f, c.z - length(p - c.xy), .045);
+  }
+  f += (noise(p * 13.) - .5) * .1 + (noise(p * 42. + 5.3) - .5) * .044 + (noise(p * 120. + 9.1) - .5) * .012;
+
+  float d = -f;                                      // distance out onto the paper
+  float w = mix(.007, .023, noise(p * 9. + 31.));    // torn white core width
+  float hm = smoothstep(-px, px, f);                 // hole mask
+  float cm = 1. - smoothstep(w - px, w + px, d);     // core (and inward)
+
+  /* ----- printed sky (the paper) ----- */
+  vec2 suv = cover(uv, ca, uSkyA, 1.06);
+  suv.x += .012 * sin(t * 6.28318 / 120.);
+  suv += (vec2(noise(p * 1.4 + vec2(t * .05, 0.)), noise(p * 1.4 + vec2(11., -t * .04))) - .5) * .012;
+  suv += uPtr * .006;
+  vec3 sky = texture2D(uSky, suv).rgb;
+  float lip = 1. - smoothstep(w, w + .05, d);
+  sky *= 1. - .13 * lip;
+  float hl = 1. - smoothstep(w + .0015, w + .007, d);
+  sky = mix(sky, vec3(1.), .14 * hl);
+
+  /* ----- torn white core ----- */
+  float fib = noise(p * vec2(380., 70.)) * .55 + noise(p * vec2(90., 520.)) * .45;
+  vec3 core = vec3(.984, .98, .965) - fib * .04;
+  core *= 1. - .08 * (1. - smoothstep(0., .006, d));
+
+  vec3 col = mix(sky, core, cm);
+
+  /* ----- underneath ----- */
+  vec2 puv = cover(uv, ca, uUnderA, 1.10) - uPtr * .016;
+  vec3 under = texture2D(uUnder, puv).rgb;
+  under *= mix(.42, 1., smoothstep(0., .075, f));
+  col = mix(col, under, hm);
+
+  /* ----- painted hand over the torn edge ----- */
+  if (uMode < .5 && uHandA > .001) {
+    vec2 hc = uHoleC + vec2(.045, -.165 + .05 * (1. - uHandA));
+    vec2 sq = (p - vec2(.016, -.022) - hc) / .5 + .5;
+    float sa = .25 * (handMask(sq + vec2(.014, 0.)) + handMask(sq - vec2(.014, 0.)) + handMask(sq + vec2(0., .014)) + handMask(sq - vec2(0., .014)));
+    col *= 1. - .42 * sa * (1. - hm) * uHandA;
+    vec2 hq = (p - hc) / .5 + .5;
+    vec4 h = texture2D(uHand, clamp(hq, 0., 1.));
+    float a = handMask(hq) * uHandA;
+    float lit = mix(1., .62, smoothstep(-.004, .03, f));
+    col = mix(col, h.rgb * lit, a);
+  }
+
+  /* ----- film grain ----- */
+  col += (hash(fc + fract(t * 7.13) * 317.) - .5) * .018;
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+function compile(gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+  return s;
+}
+
+/* ---------- a torn-paper scene on one canvas ---------- */
+class TearScene {
+  constructor(canvas, opts) {
+    this.canvas = canvas;
+    this.o = opts;
+    this.ok = false;
+    let gl = null;
+    try { gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }) || canvas.getContext("experimental-webgl"); } catch (e) {}
+    if (!gl) return;
+    const vs = compile(gl, gl.VERTEX_SHADER, VS), fs = compile(gl, gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+    gl.bindAttribLocation(prog, 0, "a");
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return; }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    this.gl = gl; this.prog = prog;
+    this.u = {};
+    ["uRes","uTime","uOpen","uMode","uSplit","uHandA","uSkyA","uUnderA","uPtr","uHoleC","uSky","uUnder","uHand"].forEach(n => this.u[n] = gl.getUniformLocation(prog, n));
+    this.u.uT = gl.getUniformLocation(prog, "uT[0]");
+    gl.uniform1i(this.u.uSky, 0); gl.uniform1i(this.u.uUnder, 1); gl.uniform1i(this.u.uHand, 2);
+    this.tArr = new Float32Array(MAXT * 3);
+    this.tears = [];
+    this.cursor = null;
+    this.hoverOn = false; this.hover = 0;
+    this.ptr = [0, 0]; this.ptrT = [0, 0];
+    this.last = null; this.acc = 0;
+    this.visible = false; this.ready = false; this.dirty = true;
+    this.readyAt = 0; this.startAt = -1; this.lastT = now();
+    this.ok = true;
+  }
+  texture(unit, img) {
+    const gl = this.gl, t = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  }
+  setImages(sky, under, hand) {
+    this.texture(0, sky); this.texture(1, under); this.texture(2, hand || sky);
+    this.skyA = sky.naturalWidth / sky.naturalHeight;
+    this.underA = under.naturalWidth / under.naturalHeight;
+    this.ready = true; this.readyAt = now(); this.dirty = true;
+  }
+  addTear(x, y, r, life) {
+    this.tears.push({ x, y, r, life, b: now() });
+    if (this.tears.length > MAXT - 1) this.tears.shift();
+  }
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const c = this.canvas;
+    const w = Math.max(1, Math.round(c.clientWidth * dpr)), h = Math.max(1, Math.round(c.clientHeight * dpr));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; this.dirty = true; }
+  }
+  render(t) {
+    const gl = this.gl, u = this.u, o = this.o;
+    this.resize();
+    const dt = Math.min(.1, t - this.lastT); this.lastT = t;
+
+    // pointer parallax + live cursor circle
+    const k = 1 - Math.exp(-dt * 4);
+    this.ptr[0] += (this.ptrT[0] - this.ptr[0]) * k;
+    this.ptr[1] += (this.ptrT[1] - this.ptr[1]) * k;
+    this.hover += ((this.hoverOn ? 1 : 0) - this.hover) * (1 - Math.exp(-dt * 9));
+
+    const a = this.tArr;
+    a.fill(0);
+    for (let i = 0; i < MAXT; i++) { a[i * 3] = 9; a[i * 3 + 1] = 9; a[i * 3 + 2] = -1; }
+    this.tears = this.tears.filter(tr => t - tr.b < tr.life);
+    this.tears.forEach((tr, i) => {
+      const age = (t - tr.b) / tr.life;
+      const kk = smooth(age / .07) * (1 - smooth(age));
+      a[i * 3] = tr.x; a[i * 3 + 1] = tr.y; a[i * 3 + 2] = -.09 + (tr.r + .09) * kk;
+    });
+    if (this.cursor) {
+      const j = (MAXT - 1) * 3;
+      a[j] = this.cursor[0]; a[j + 1] = this.cursor[1]; a[j + 2] = -.09 + (.075 + .09) * this.hover;
+    }
+
+    let open = 1, handA = 1, split = .1 * (this.canvas.width / this.canvas.height);
+    if (!REDUCED) {
+      if (o.mode === 0) {
+        const x = clamp((t - this.readyAt - .35) / 1.5);
+        open = x <= 0 ? 0 : 1 - Math.pow(1 - x, 4) * (1 - 3 * x); // quartic ease-out + slight overshoot
+        handA = smooth((clamp(open) - .5) / .5);
+      } else {
+        if (this.startAt < 0) this.startAt = t;
+        const x = clamp((t - this.startAt - .2) / 1.8);
+        const e = 1 - Math.pow(1 - x, 4);
+        const from = this.canvas.width / this.canvas.height / 2 + .4;
+        split = from + (split - from) * e;
+      }
+    }
+
+    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height);
+    gl.uniform1f(u.uTime, REDUCED ? 0 : (t - T0) % 1000);
+    gl.uniform1f(u.uOpen, open);
+    gl.uniform1f(u.uHandA, o.mode === 0 ? handA : 0);
+    gl.uniform1f(u.uMode, o.mode);
+    gl.uniform1f(u.uSplit, split);
+    gl.uniform1f(u.uSkyA, this.skyA);
+    gl.uniform1f(u.uUnderA, this.underA);
+    gl.uniform2f(u.uPtr, this.ptr[0], this.ptr[1]);
+    gl.uniform2f(u.uHoleC, 0, -.03);
+    gl.uniform3fv(u.uT, a);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    this.dirty = false;
+    if (!this.shown) { this.shown = true; this.canvas.classList.add("ready"); }
+  }
+}
+
+/* ---------- pointer → paper tears ---------- */
+function bindTears(el, scene, life, onFirst) {
+  if (REDUCED) return;
+  const units = (cx, cy) => {
+    const r = scene.canvas.getBoundingClientRect();
+    return { x: (cx - r.left - r.width / 2) / r.height, y: (r.height / 2 - (cy - r.top)) / r.height, ar: r.width / r.height };
+  };
+  const move = (cx, cy) => {
+    const q = units(cx, cy);
+    scene.cursor = [q.x, q.y];
+    scene.ptrT = [clamp(q.x / (q.ar / 2), -1, 1), clamp(q.y / .5, -1, 1)];
+    if (scene.last) {
+      scene.acc += Math.hypot(q.x - scene.last[0], q.y - scene.last[1]);
+      if (scene.acc >= .055) { scene.acc = 0; scene.addTear(q.x, q.y, .085 + Math.random() * .03, life); }
+    }
+    scene.last = [q.x, q.y];
+    onFirst && onFirst();
+  };
+  el.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; scene.hoverOn = true; move(e.clientX, e.clientY); });
+  el.addEventListener("pointerleave", e => { if (e.pointerType === "touch") return; scene.hoverOn = false; scene.last = null; });
+  el.addEventListener("pointerdown", e => {
+    if (e.target.closest("a,button")) return;
+    const q = units(e.clientX, e.clientY);
+    scene.addTear(q.x, q.y, .17, 4.2);
+    onFirst && onFirst();
+  });
+  el.addEventListener("touchstart", e => { const t = e.touches[0]; scene.last = null; scene.hoverOn = true; move(t.clientX, t.clientY); }, { passive: true });
+  el.addEventListener("touchmove", e => { const t = e.touches[0]; move(t.clientX, t.clientY); }, { passive: true });
+  el.addEventListener("touchend", () => { scene.hoverOn = false; scene.last = null; }, { passive: true });
+}
+
+/* ---------- main loop ---------- */
+const scenes = [], ticks = [];
+function frame() {
+  const t = now();
+  for (const s of scenes) {
+    if (!s.ready || !s.visible) continue;
+    if (REDUCED && !s.dirty) { s.resize(); if (!s.dirty) continue; }
+    s.render(t);
+  }
+  for (const f of ticks) f(t);
+  requestAnimationFrame(frame);
+}
+
+const visObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { const s = scenes.find(s => s.canvas === e.target); if (s) { s.visible = e.isIntersecting; s.dirty = true; } });
+}, { rootMargin: "60px" });
+
+function setupScene(canvasId, opts, under, hand, life, onFirst) {
+  const canvas = document.getElementById(canvasId);
+  const scene = new TearScene(canvas, opts);
+  if (!scene.ok) { canvas.style.display = "none"; return; }
+  scenes.push(scene);
+  visObs.observe(canvas);
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); scene.ready = false; canvas.classList.remove("ready"); });
+  const list = [loadImg(IMG.sky), loadImg(under)];
+  if (hand) list.push(loadImg(hand));
+  Promise.all(list).then(([s, u, h]) => scene.setImages(s, u, h)).catch(() => { canvas.style.display = "none"; });
+  bindTears(canvas.parentElement, scene, life, onFirst);
+}
+
+const hint = document.getElementById("hint");
+let hinted = false;
+setupScene("heroCanvas", { mode: 0 }, IMG.paint, IMG.hand, 2.8, () => { if (!hinted) { hinted = true; hint.classList.add("gone"); } });
+setupScene("nightCanvas", { mode: 1 }, IMG.night, null, 3.6);
+if (REDUCED) hint.classList.add("gone");
+
+/* ---------- reveals ---------- */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revObs.unobserve(e.target); } });
+}, { threshold: .18 });
+document.querySelectorAll("#intro, .lines, .rv").forEach(el => revObs.observe(el));
+
+/* ---------- features tabs ---------- */
+const TABS = [
+  { h: "Markanıza özel arayüz tasarımı", p: "Hazır şablon kullanmıyoruz. Her projeyi markanızın karakterine göre sıfırdan tasarlıyor, her ekranda tutarlı bir deneyim kuruyoruz.",
+    l: ["Arayüz", "Tipografi", "Animasyon", "Mobil"], ds: ["Sade ve anlaşılır ekranlar", "Markaya uygun yazı dili", "Akılda kalan etkileşimler", "Her ekranda kusursuz"],
+    tag: "Etkileşim", bars: [14, 56, 74, 100, 74, 56, 56], hi: 2, dash: 60 },
+  { h: "Hızlı ve sağlam kodlanmış siteler", p: "Modern teknolojilerle geliştirdiğimiz sayfalar her cihazda anında açılır ve işiniz büyüdükçe sizinle birlikte ölçeklenir.",
+    l: ["Performans", "Güvenlik", "Yönetim paneli", "Entegrasyon"], ds: ["Saniyeler içinde açılan sayfalar", "SSL ve güncel altyapı", "İçeriği kendiniz düzenleyin", "Ödeme, form ve CRM bağlantıları"],
+    tag: "Hız skoru", bars: [40, 48, 62, 70, 96, 30, 22], hi: 4, dash: 38 },
+  { h: "Arama sonuçlarında öne çıkın", p: "Teknik SEO, içerik yapısı ve hız optimizasyonuyla sitenizi müşterilerinizin aradığı yere taşıyoruz.",
+    l: ["Anahtar kelime", "Teknik SEO", "İçerik", "Raporlama"], ds: ["Doğru aramalarda görünün", "Temiz ve taranabilir yapı", "Google'ın sevdiği metinler", "Aylık performans özeti"],
+    tag: "Ziyaretçi", bars: [30, 44, 58, 88, 72, 90, 64], hi: 3, dash: 50 },
+  { h: "Yayından sonra da yanınızdayız", p: "Güncellemeler, yedeklemeler ve küçük değişiklikler bizden; siz yalnızca işinize odaklanın.",
+    l: ["Güncelleme", "Yedekleme", "Destek", "Analitik"], ds: ["Altyapı her zaman güncel", "Düzenli otomatik yedek", "Sorularınıza hızlı yanıt", "Ziyaretçi ve dönüşüm takibi"],
+    tag: "Dönüşüm", bars: [52, 92, 66, 60, 78, 36, 44], hi: 1, dash: 30 }
+];
+const tabsEl = document.getElementById("tabs");
+const tabBtns = [...tabsEl.querySelectorAll(".tab")];
+const slab = document.getElementById("slab"), progEl = document.getElementById("prog"), progFill = progEl.firstElementChild;
+const fh = document.getElementById("fh"), fp = document.getElementById("fp");
+const labels = [...document.querySelectorAll(".item b")];
+const descs = [...document.querySelectorAll(".item span")];
+const chart = document.getElementById("chart"), guide = document.getElementById("guide"), tagEl = document.getElementById("tag");
+const bars = Array.from({ length: 7 }, (_, i) => {
+  const b = document.createElement("div");
+  b.className = "bar";
+  b.style.transitionDelay = (i * 45) + "ms";
+  b.innerHTML = '<span class="dot"></span><span class="dash"></span>';
+  chart.appendChild(b);
+  return b;
+});
+let cur = 0, swapTimer = 0, chartOn = false;
+
+function drawChart(d) {
+  bars.forEach((b, i) => { b.style.height = d.bars[i] + "%"; b.classList.toggle("hi", i === d.hi); });
+  guide.style.bottom = d.dash + "%";
+  tagEl.textContent = d.tag;
+}
+function setTab(i) {
+  if (i === cur) return;
+  cur = i;
+  const d = TABS[i];
+  slab.style.transform = progEl.style.transform = `translateX(${i * 100}%)`;
+  tabBtns.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); });
+  const sw = [fh, fp, ...labels, ...descs];
+  sw.forEach(el => el.classList.add("out"));
+  clearTimeout(swapTimer);
+  swapTimer = setTimeout(() => {
+    fh.textContent = d.h; fp.textContent = d.p;
+    labels.forEach((el, j) => el.textContent = d.l[j]);
+    descs.forEach((el, j) => el.textContent = d.ds[j]);
+    sw.forEach(el => el.classList.remove("out"));
+  }, REDUCED ? 0 : 380);
+  if (chartOn) drawChart(d);
+}
+let prog = 0, paused = false, stopped = REDUCED, fVisible = false, lastTick = now();
+if (REDUCED) progEl.classList.add("off");
+tabBtns.forEach((b, i) => b.addEventListener("click", () => { stopped = true; prog = 0; progEl.classList.add("off"); setTab(i); }));
+tabsEl.addEventListener("pointerenter", () => paused = true);
+tabsEl.addEventListener("pointerleave", () => paused = false);
+const features = document.getElementById("features");
+new IntersectionObserver(es => es.forEach(e => {
+  fVisible = e.isIntersecting;
+  if (fVisible && !chartOn) { chartOn = true; setTimeout(() => drawChart(TABS[cur]), REDUCED ? 0 : 280); }
+}), { threshold: .2 }).observe(features);
+
+/* ---------- features pointer parallax ---------- */
+const photo = document.getElementById("photo"), glass = document.getElementById("glass");
+let px = 0, py = 0, tx = 0, ty = 0;
+if (!REDUCED) window.addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return;
+  tx = clamp(e.clientX / innerWidth * 2 - 1, -1, 1);
+  ty = clamp(e.clientY / innerHeight * 2 - 1, -1, 1);
+}, { passive: true });
+
+ticks.push(t => {
+  const dt = Math.min(.1, t - lastTick); lastTick = t;
+  if (!stopped && !paused && fVisible && chartOn) {
+    prog += dt / 4.2;
+    if (prog >= 1) { prog = 0; setTab((cur + 1) % 4); }
+  }
+  progFill.style.transform = `scaleX(${prog.toFixed(4)})`;
+  if (!REDUCED && fVisible) {
+    const k = 1 - Math.exp(-dt * 5);
+    px += (tx - px) * k; py += (ty - py) * k;
+    photo.style.transform = `translate3d(${(-px * 10).toFixed(2)}px,${(-py * 10).toFixed(2)}px,0)`;
+    glass.style.transform = `translate3d(${(px * 14).toFixed(2)}px,${(py * 14).toFixed(2)}px,0) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg)`;
+  }
+});
+
+/* ---------- logo strip: three copies ---------- */
+const track = document.getElementById("track");
+const set = track.innerHTML;
+track.insertAdjacentHTML("beforeend", set + set);
+[...track.children].slice(7).forEach(c => c.setAttribute("aria-hidden", "true"));
+
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
